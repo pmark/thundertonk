@@ -1,0 +1,41 @@
+---
+import MemberCard from "@/components/MemberCard.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { Separator } from "@/components/ui/separator";
+import Layout from "@/layouts/Layout.astro";
+import { members } from "@/data/members";
+import { site } from "@/data/site";
+---
+
+<Layout title="About" description={`About ${site.name}, the band, and the current lineup.`}>
+  <section class="bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-amber-300">About the band</p>
+        <h1 class="mt-4 text-5xl font-black tracking-tight sm:text-6xl">{site.name}</h1>
+      </div>
+      <div class="text-lg leading-8 text-zinc-300">
+        <p>
+          Editable placeholder bio: Thundertonk blends country rock storytelling with blues rock muscle, built around close harmonies, slide guitar, and drums that feel like a storm rolling over a county line.
+        </p>
+        <p class="mt-5">
+          The band writes for live rooms first: songs with enough grit for late-night sets and enough melody to stick around the next morning.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-background px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl">
+      <SectionHeading
+        eyebrow="Lineup"
+        title="Meet the players"
+        intro="Replace these editable placeholder bios and portraits with the current band roster."
+      />
+      <Separator className="my-10" />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {members.map((member) => <MemberCard member={member} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

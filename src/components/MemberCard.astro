@@ -1,0 +1,28 @@
+---
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { BandMember } from "@/data/members";
+
+type Props = {
+  member: BandMember;
+};
+
+const { member } = Astro.props;
+---
+
+<Card className="overflow-hidden border-zinc-800/80 bg-zinc-950 text-zinc-100">
+  <img
+    src={member.image}
+    alt={`Editable placeholder portrait of ${member.name}`}
+    class="aspect-[4/3] w-full object-cover"
+    width="900"
+    height="675"
+    loading="lazy"
+  />
+  <CardHeader>
+    <CardTitle className="text-2xl">{member.name}</CardTitle>
+    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-amber-400">{member.role}</p>
+  </CardHeader>
+  <CardContent>
+    <p class="text-sm leading-6 text-zinc-400">{member.bio}</p>
+  </CardContent>
+</Card>

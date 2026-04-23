@@ -1,11 +1,50 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { Button } from "@/components/ui/button";
+import Hero from "@/components/Hero.astro";
+import NewsList from "@/components/NewsList.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import Layout from "@/layouts/Layout.astro";
+import { news } from "@/data/news";
+import { site } from "@/data/site";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={site.name} description={site.description}>
+	<Hero />
+
+	<section class="bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
+		<div class="mx-auto max-w-6xl">
+			<div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+				<SectionHeading
+					eyebrow="Latest news"
+					title="From the road and the room"
+					intro="Editable placeholder updates for releases, tour announcements, and studio notes."
+					tone="dark"
+				/>
+				<Button asChild variant="outline" className="w-fit border-zinc-700 bg-zinc-900 text-zinc-100 hover:bg-zinc-800 hover:text-white">
+					<a href="/music">Start with the latest release</a>
+				</Button>
+			</div>
+			<NewsList items={news} limit={3} />
+		</div>
+	</section>
+
+	<section class="bg-background px-4 py-20 sm:px-6 lg:px-8">
+		<div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+			<div>
+				<p class="text-sm font-bold uppercase tracking-[0.2em] text-amber-600">Next move</p>
+				<h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Hear it, catch it live, or bring it to your stage.</h2>
+			</div>
+			<div class="grid gap-3 sm:grid-cols-3">
+				<Button asChild size="lg" className="bg-zinc-950 text-white hover:bg-zinc-800">
+					<a href="/music">Music</a>
+				</Button>
+				<Button asChild size="lg" variant="outline">
+					<a href="/shows">Shows</a>
+				</Button>
+				<Button asChild size="lg" className="bg-amber-500 text-zinc-950 hover:bg-amber-400">
+					<a href="/contact">Contact</a>
+				</Button>
+			</div>
+		</div>
+	</section>
 </Layout>

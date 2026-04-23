@@ -1,0 +1,44 @@
+---
+import { Button } from "@/components/ui/button";
+import { site } from "@/data/site";
+
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/music", label: "Music" },
+  { href: "/shows", label: "Shows" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+    <a
+      href="/"
+      class="w-fit text-lg font-black uppercase tracking-[0.18em] text-foreground outline-none transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/30"
+      aria-label={`${site.name} home`}
+    >
+      {site.name}
+    </a>
+    <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-2">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={currentPath === item.href ? "page" : undefined}
+            class:list={[
+              "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30",
+              currentPath === item.href && "bg-muted text-foreground",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <Button asChild size="sm" className="ml-0 bg-amber-500 text-zinc-950 hover:bg-amber-400 lg:ml-2">
+        <a href="/contact">Contact</a>
+      </Button>
+    </nav>
+  </div>
+</header>

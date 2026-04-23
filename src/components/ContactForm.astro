@@ -1,0 +1,39 @@
+---
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { site } from "@/data/site";
+
+const formAction = site.formAction || "#";
+---
+
+<form action={formAction} method="post" class="grid gap-5" aria-label="Booking contact form">
+  <input type="hidden" name="form-name" value="booking" />
+  <div class="grid gap-2">
+    <Label htmlFor="name">Name</Label>
+    <Input id="name" name="name" autocomplete="name" required placeholder="Your name" />
+  </div>
+  <div class="grid gap-2">
+    <Label htmlFor="email">Email</Label>
+    <Input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+  </div>
+  <div class="grid gap-2">
+    <Label htmlFor="event">Event or venue</Label>
+    <Input id="event" name="event" placeholder="Venue, festival, private event" />
+  </div>
+  <div class="grid gap-2">
+    <Label htmlFor="message">Message</Label>
+    <Textarea id="message" name="message" required placeholder="Date, city, budget, lineup, and any useful details" />
+  </div>
+  <Button type="submit" className="w-fit bg-amber-500 text-zinc-950 hover:bg-amber-400">
+    Send booking inquiry
+  </Button>
+  {
+    !site.formAction && (
+      <p class="text-sm leading-6 text-muted-foreground">
+        This static form needs a configured action URL before submissions are delivered.
+      </p>
+    )
+  }
+</form>

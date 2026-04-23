@@ -1,0 +1,31 @@
+---
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { Show } from "@/data/shows";
+import ShowCard from "./ShowCard.astro";
+
+type Props = {
+  shows: Show[];
+};
+
+const { shows } = Astro.props;
+const sortedShows = [...shows].sort((a, b) => a.date.localeCompare(b.date));
+---
+
+{
+  sortedShows.length > 0 ? (
+    <div class="grid gap-4">
+      {sortedShows.map((show) => <ShowCard show={show} />)}
+    </div>
+  ) : (
+    <Card className="border-dashed border-zinc-700 bg-zinc-950 text-zinc-100">
+      <CardHeader>
+        <CardTitle>No shows listed</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p class="text-sm leading-6 text-zinc-400">
+          New dates are being booked. Check back soon or contact the band for booking availability.
+        </p>
+      </CardContent>
+    </Card>
+  )
+}

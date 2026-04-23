@@ -1,0 +1,32 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  tone?: "default" | "dark";
+};
+
+const { eyebrow, title, intro, tone = "default" } = Astro.props;
+const isDark = tone === "dark";
+---
+
+<div class="max-w-3xl">
+  {
+    eyebrow && (
+      <p class:list={[
+        "mb-3 text-sm font-bold uppercase tracking-[0.2em]",
+        isDark ? "text-amber-300" : "text-amber-600",
+      ]}>
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2 class:list={[
+    "text-3xl font-black tracking-tight sm:text-4xl",
+    isDark ? "text-white" : "text-foreground",
+  ]}>{title}</h2>
+  {intro && <p class:list={[
+    "mt-4 text-base leading-7",
+    isDark ? "text-zinc-400" : "text-muted-foreground",
+  ]}>{intro}</p>}
+</div>

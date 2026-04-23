@@ -1,0 +1,45 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import type { Show } from "@/data/shows";
+
+type Props = {
+  show: Show;
+};
+
+const { show } = Astro.props;
+const date = new Date(`${show.date}T00:00:00Z`);
+const month = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" }).format(date);
+const day = new Intl.DateTimeFormat("en", { day: "2-digit", timeZone: "UTC" }).format(date);
+const fullDate = new Intl.DateTimeFormat("en", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(date);
+---
+
+<Card className="border-zinc-800/80 bg-zinc-950 text-zinc-100">
+  <CardContent className="grid gap-5 pt-6 sm:grid-cols-[5rem_1fr_auto] sm:items-center">
+    <time datetime={show.date} class="flex h-20 w-20 flex-col items-center justify-center rounded-md border border-amber-400/40 bg-amber-400/10 text-center">
+      <span class="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">{month}</span>
+      <span class="text-3xl font-black text-white">{day}</span>
+      <span class="sr-only">{fullDate}</span>
+    </time>
+    <div>
+      <h3 class="text-2xl font-black">{show.venue}</h3>
+      <p class="mt-1 text-zinc-400">{show.city}, {show.region}</p>
+      {show.notes && <Badge variant="outline" className="mt-3 border-zinc-700 text-zinc-300">{show.notes}</Badge>}
+    </div>
+    {
+      show.ticketUrl ? (
+        <Button asChild className="bg-amber-500 text-zinc-950 hover:bg-amber-400">
+          <a href={show.ticketUrl}>Tickets</a>
+        </Button>
+      ) : (
+        <Badge variant="secondary" className="bg-zinc-800 text-zinc-300">Details soon</Badge>
+      )
+    }
+  </CardContent>
+</Card>

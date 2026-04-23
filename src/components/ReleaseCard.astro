@@ -1,0 +1,39 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import type { Release } from "@/data/releases";
+
+type Props = {
+  release: Release;
+};
+
+const { release } = Astro.props;
+const year = new Date(`${release.date}T00:00:00Z`).getUTCFullYear();
+---
+
+<Card className="overflow-hidden border-zinc-800/80 bg-zinc-950 text-zinc-100">
+  <img
+    src={release.cover}
+    alt={`Editable placeholder cover art for ${release.title}`}
+    class="aspect-square w-full object-cover"
+    width="900"
+    height="900"
+    loading="lazy"
+  />
+  <CardHeader>
+    <div class="mb-3 flex flex-wrap gap-2">
+      <Badge className="bg-amber-500 text-zinc-950">{release.type}</Badge>
+      <Badge variant="outline" className="border-zinc-700 text-zinc-300">{year}</Badge>
+    </div>
+    <CardTitle className="text-2xl">{release.title}</CardTitle>
+  </CardHeader>
+  <CardContent>
+    <p class="text-sm leading-6 text-zinc-400">{release.description}</p>
+  </CardContent>
+  <CardFooter>
+    <Button asChild variant="outline" className="border-zinc-700 bg-zinc-900 text-zinc-100 hover:bg-zinc-800 hover:text-white">
+      <a href={release.href}>Listen</a>
+    </Button>
+  </CardFooter>
+</Card>

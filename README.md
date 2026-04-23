@@ -1,46 +1,87 @@
-# Astro Starter Kit: Basics
+# Thundertonk
+
+Static Astro website for Thundertonk, a country rock / blues rock band. The site uses Astro v6, TypeScript, Tailwind v4, and local shadcn/ui-style primitives.
+
+## Commands
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm install
+pnpm dev
+pnpm build
+pnpm preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Editing Content
 
-## 🚀 Project Structure
+Most band content lives in typed data files:
 
-Inside of your Astro project, you'll see the following folders and files:
+- Band settings, tagline, email, socials, embeds, and form action: `src/data/site.ts`
+- Band members: `src/data/members.ts`
+- Releases: `src/data/releases.ts`
+- Shows: `src/data/shows.ts`
+- News items: `src/data/news.ts`
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+All current copy is placeholder content and should be replaced before launch.
+
+## Images
+
+Local placeholder images live in `public/images/` and are referenced with root-relative paths such as `/images/thundertonk-hero.png`.
+
+Replace these files or update the image paths in the data files:
+
+- Hero image: `public/images/thundertonk-hero.png`
+- Member portraits: `public/images/member-*.png`
+- Release covers: `public/images/release-*.png`
+
+Use descriptive alt text when adding new image-driven components.
+
+## Shows
+
+Edit `src/data/shows.ts`. Dates use ISO format:
+
+```ts
+date: "2026-06-12"
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Leave the `shows` array empty to display the built-in empty state on `/shows`.
 
-## 🧞 Commands
+## Releases
 
-All commands are run from the root of the project, from a terminal:
+Edit `src/data/releases.ts`. Release cards are rendered on `/music` and support:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+- `title`
+- `type`
+- `date`
+- `cover`
+- `description`
+- `href`
 
-## 👀 Want to learn more?
+Update `site.bandcampEmbedUrl` in `src/data/site.ts` to use the real Bandcamp iframe URL.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## News
+
+Edit `src/data/news.ts`. The homepage displays the latest three items. Future blog/news detail pages can build from this file or migrate to Astro Content Collections later.
+
+## Social Links
+
+Edit `site.socials` in `src/data/site.ts`. Each link needs a `label` and `href`.
+
+## Contact Form
+
+The form on `/contact` is fully static. Set `site.formAction` in `src/data/site.ts` when a submission service is chosen.
+
+Common options:
+
+- Formspree: set `formAction` to the Formspree endpoint.
+- Basin: set `formAction` to the Basin endpoint.
+- Netlify Forms: keep the static form markup and add the Netlify attributes required by the deployment target.
+- Cloudflare Workers: create a Worker endpoint and set `formAction` to that URL.
+
+Until `formAction` is configured, the form renders as UI only and does not deliver messages.
+
+## Optional Future Sections
+
+Prepared but not built in this pass:
+
+- Merch store: add data under `src/data/merch.ts`, images under `public/images/`, and a `/merch` route when commerce requirements are known.
+- Blog/news: migrate `src/data/news.ts` to Astro Content Collections or add detail routes if long-form updates are needed.
