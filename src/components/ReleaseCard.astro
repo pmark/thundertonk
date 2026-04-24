@@ -26,7 +26,7 @@ const year = new Date(`${release.date}T00:00:00Z`).getUTCFullYear();
       <Badge className="bg-amber-500 text-zinc-950">{release.type}</Badge>
       <Badge variant="outline" className="border-zinc-700 text-zinc-300">{year}</Badge>
     </div>
-    <CardTitle className="text-2xl">{release.title}</CardTitle>
+    <CardTitle className="font-heading text-2xl">{release.title}</CardTitle>
   </CardHeader>
   <CardContent>
     <p class="text-sm leading-6 text-zinc-400">{release.description}</p>

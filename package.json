@@ -9,6 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "pages:dev": "pnpm build && pnpm dlx wrangler@latest pages dev dist",
+    "cloudflare:preflight": "bash scripts/cloudflare-pages-git-preflight.sh",
     "astro": "astro"
   },
   "dependencies": {

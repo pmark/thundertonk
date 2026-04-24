@@ -9,6 +9,25 @@ pnpm install
 pnpm dev
 pnpm build
 pnpm preview
+pnpm pages:dev
+pnpm cloudflare:preflight
+```
+
+## Cloudflare Pages Deployment
+
+This site is intended for Cloudflare Pages Git integration. Use the reusable setup guide in `docs/cloudflare-pages-git-integration.md`.
+
+The project settings for Cloudflare Pages are:
+
+- Framework preset: `Astro`
+- Production branch: `main`
+- Build command: `pnpm build`
+- Build output directory: `dist`
+
+Before configuring Cloudflare or pushing a deploy, run:
+
+```sh
+pnpm cloudflare:preflight
 ```
 
 ## Editing Content
