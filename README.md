@@ -1,4 +1,4 @@
-# Thundertonk
+# Thundertonk.com
 
 Static Astro website for Thundertonk, a country rock / blues rock band. The site uses Astro v6, TypeScript, Tailwind v4, and local shadcn/ui-style primitives.
 
