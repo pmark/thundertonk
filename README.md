@@ -23,6 +23,7 @@ The project settings for Cloudflare Pages are:
 - Production branch: `main`
 - Build command: `pnpm build`
 - Build output directory: `dist`
+- Deploy command: leave blank
 
 Before configuring Cloudflare or pushing a deploy, run:
 

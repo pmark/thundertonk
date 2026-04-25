@@ -1,5 +1,0 @@
-name = "thundertonk"
-pages_build_output_dir = "./dist"
-
-# This file is optional for the static Git-integrated Pages workflow.
-# It keeps local Wrangler Pages commands aligned with the Cloudflare project.

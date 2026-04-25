@@ -22,7 +22,7 @@ const isDark = tone === "dark";
     )
   }
   <h2 class:list={[
-    "font-heading text-3xl font-black tracking-tight sm:text-4xl",
+    "font-heading text-3xl font-black sm:text-4xl",
     isDark ? "text-white" : "text-foreground",
   ]}>{title}</h2>
   {intro && <p class:list={[

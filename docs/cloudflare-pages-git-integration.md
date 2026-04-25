@@ -84,6 +84,7 @@ In the Cloudflare dashboard:
 | Production branch | `main` |
 | Build command | `pnpm build` |
 | Build output directory | `dist` |
+| Deploy command | Leave blank |
 
 If Cloudflare asks for environment variables, add:
 
@@ -92,6 +93,8 @@ If Cloudflare asks for environment variables, add:
 | `NODE_VERSION` | `22.12.0` or newer Node 22 release |
 
 Then select **Save and Deploy**.
+
+Do not set the deploy command to `wrangler deploy`. In a Git-integrated Pages project, Cloudflare deploys the build output directory automatically after the build command succeeds. `wrangler deploy` is for Workers and will fail for this static Pages site unless it is configured as a Workers assets deployment, which is not this workflow.
 
 ## Automated Step: Verify Before Each Push
 
@@ -144,5 +147,6 @@ Then update the document's project defaults for the new project.
 ## Notes
 
 - Git integration and Direct Upload are separate Cloudflare Pages project modes. Choose Git integration when you want deployments tied to pushes and pull requests.
+- The Cloudflare Pages deploy command setting should be empty for this workflow.
 - A Git-integrated Pages project can disable automatic builds later, but start with Git integration if that is the workflow you want.
 - This static Astro site does not need the `@astrojs/cloudflare` adapter because it does not use server rendering, API routes, or Pages Functions.

@@ -63,6 +63,7 @@ echo "  Project name:     $PROJECT_NAME"
 echo "  Production branch: $PRODUCTION_BRANCH"
 echo "  Build command:    $BUILD_COMMAND"
 echo "  Build directory:  $BUILD_OUTPUT_DIR"
+echo "  Deploy command:   leave blank"
 if [ -n "$NODE_VERSION" ]; then
   echo "  Environment var:  NODE_VERSION=$NODE_VERSION"
 elif [ -n "$NODE_RANGE" ]; then

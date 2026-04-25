@@ -5,7 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: 'New Rocker', serif;
+    --font-eastwood: 'Eastwood', sans-serif;
+    --font-heading: 'Eastwood', serif;
     --font-sans: 'Roboto', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
